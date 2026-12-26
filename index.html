@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HINGA: An Interactive Web Map for Choosing the Right Crop, in the Right Place and Season, in Rwanda</title>
+  <meta name="description" content="HINGA: an interactive web map for choosing the right crop, in the right place and season, in each of the 416 sectors of Rwanda, with live 7-day weather. Group 6, SGE4165 Web-Based Mapping.">
+
+  <!-- Fonts (the page falls back to system fonts when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Manrope:wght@400;500;600;700&display=swap">
+
+  <!-- Leaflet 1.9.4, stored locally in js/lib so the map does not depend on a CDN -->
+  <link rel="stylesheet" href="js/lib/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="topbar" id="top">
+    <a class="brand" href="#introduction">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">HINGA</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav">
+      <a href="#introduction" data-i18n="navIntro">Introduction</a>
+      <a href="#objectives" data-i18n="navObjectives">Objectives</a>
+      <a href="#study-area" data-i18n="navStudy">Study area</a>
+      <a href="#map-section" data-i18n="navMap">Interactive map</a>
+      <a href="#findings" data-i18n="navFindings">Key findings</a>
+      <a href="#members" data-i18n="navMembers">Group members</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Ururimi">
+      <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" title="English">EN</button>
+      <button type="button" class="lang-btn" data-lang="rw" aria-pressed="false" title="Ikinyarwanda">RW</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== 1. INTRODUCTION ===================== -->
+    <section class="hero" id="introduction">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Group 6 &middot; SGE4165 Web-Based Mapping</p>
+          <h1>HINGA<span>An interactive web map for choosing the right crop, in the right place and season, in Rwanda</span></h1>
+          <p class="lead">
+            <em>Hinga</em> means <em>"cultivate"</em> in Kinyarwanda. Click any place in Rwanda to see which of ten
+            crops suit its climate, in the whole year or in farming Season A, B or C, and what weather is expected
+            there this week.
+          </p>
+          <a class="btn" href="#map-section" data-i18n="exploreMap">Explore the map</a>
+        </div>
+        <figure class="hero-art">
+          <img src="images/elevation_rwanda.png" alt="Shaded relief map of Rwanda, with the high volcanoes and the Congo-Nile ridge in the west and lower land in the east">
+          <figcaption>Relief of Rwanda from the Copernicus elevation model</figcaption>
+        </figure>
+      </div>
+
+      <div class="background">
+        <h2 class="section-title">Background</h2>
+        <div class="two-col">
+          <p>
+            Farming is the main source of food and income for most rural households in Rwanda. The country
+            is known as the <strong>land of a thousand hills</strong>: within a short distance the land climbs
+            from warm valleys below 1,000&nbsp;m to cool highlands and volcanoes above 4,000&nbsp;m. Because
+            temperature falls as elevation rises, and rainfall changes from the wet west to the drier east,
+            a crop that grows well in one sector can fail in the next.
+          </p>
+          <p>
+            Choosing the right crop for the right place is the starting point of land-use planning and of
+            programmes such as crop intensification. In this project we combine an elevation model,
+            25 years of NASA climate records and the FAO <strong>EcoCrop</strong> database of crop
+            requirements to estimate a <strong>suitability score from 0 to 100</strong> for each crop in each
+            of the 416 sectors, for the whole year and for each farming season. We publish the result as an
+            interactive web map, with a live 7-day forecast for the sector the user chooses.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. OBJECTIVES ===================== -->
+    <section class="section" id="objectives">
+      <div class="container">
+        <p class="kicker">02</p>
+        <h2 class="section-title">Objectives</h2>
+        <p class="section-lead">The project aims to show:</p>
+        <ol class="objectives">
+          <li>
+            <h3>Climate by sector</h3>
+            <p>The mean elevation, mean annual temperature and annual rainfall of every sector of Rwanda.</p>
+          </li>
+          <li>
+            <h3>Suitability of ten crops</h3>
+            <p>How well the climate of each sector meets the temperature and rainfall needs of maize, beans,
+              Irish potato, sweet potato, cassava, rice, sorghum, wheat, coffee and tea.</p>
+          </li>
+          <li>
+            <h3>Regional patterns</h3>
+            <p>Which parts of the country favour which crops, and how elevation and rainfall explain the
+              differences between the provinces.</p>
+          </li>
+          <li>
+            <h3>Advice by season</h3>
+            <p>The best crops of each sector for the whole year and for Seasons A (Sep&ndash;Feb), B (Mar&ndash;Jun) and
+              C (Jul&ndash;Sep), ranked, with a short reason for each score.</p>
+          </li>
+          <li>
+            <h3>Live weather</h3>
+            <p>A 7-day forecast of rain and temperature for the chosen sector, with an alert for days of heavy rain.</p>
+          </li>
+          <li>
+            <h3>An open, explorable map</h3>
+            <p>A web map that anyone can zoom, click, search, measure and compare, in English or Kinyarwanda,
+              to read the result for their own sector.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 3. STUDY AREA ===================== -->
+    <section class="section section-tint" id="study-area">
+      <div class="container">
+        <p class="kicker">03</p>
+        <h2 class="section-title">Study area</h2>
+        <div class="study-grid">
+          <div>
+            <p>
+              The study covers the whole of the <strong>Republic of Rwanda</strong>, a land-locked country in
+              East Africa just south of the Equator, between about <strong>1&deg;04&prime; and 2&deg;51&prime; S</strong>
+              and <strong>28&deg;52&prime; and 30&deg;54&prime; E</strong>. It borders Uganda, Tanzania, Burundi and the
+              Democratic Republic of the Congo, and covers about 26,338&nbsp;km&sup2;.
+            </p>
+            <p>
+              Rwanda is divided into <strong>5 provinces</strong> (including the City of Kigali),
+              <strong>30 districts</strong> and <strong>416 sectors</strong>. The sector is the unit of analysis
+              in this project. The west rises to the Congo-Nile ridge and the Virunga volcanoes; the east is
+              lower, warmer and drier, with savanna and lakes along the Akagera river. Rain falls in two
+              seasons, from March to May and from September to December.
+            </p>
+            <ul class="facts">
+              <li><span>416</span>sectors analysed</li>
+              <li><span>988&ndash;2,845&nbsp;m</span>mean sector elevation</li>
+              <li><span>12&ndash;23&nbsp;&deg;C</span>mean annual temperature</li>
+              <li><span>1,156&ndash;1,689&nbsp;mm</span>annual rainfall</li>
+            </ul>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Average sector conditions by province (computed in this project)</caption>
+              <thead>
+                <tr><th>Province</th><th>Sectors</th><th>Elevation (m)</th><th>Temp. (&deg;C)</th><th>Rain (mm/yr)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>City of Kigali</td><td>35</td><td>1,501</td><td>20.3</td><td>1,296</td></tr>
+                <tr><td>Northern</td><td>89</td><td>1,939</td><td>17.5</td><td>1,482</td></tr>
+                <tr><td>Southern</td><td>101</td><td>1,743</td><td>19.5</td><td>1,406</td></tr>
+                <tr><td>Eastern</td><td>95</td><td>1,469</td><td>20.5</td><td>1,245</td></tr>
+                <tr><td>Western</td><td>96</td><td>1,913</td><td>18.4</td><td>1,598</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. INTERACTIVE MAP ===================== -->
+    <section class="section map-section" id="map-section">
+      <div class="container">
+        <p class="kicker">04</p>
+        <h2 class="section-title" data-i18n="mapTitle">Interactive map</h2>
+        <p class="section-lead">
+          Choose a season and a crop to colour the sectors by suitability score. Click a sector (or use your
+          location) to see its climate, its best crops and this week's weather. You can search a sector by name,
+          compare two sectors, measure distances and areas, and use the layer button (top right of the map) to
+          change the basemap or switch the elevation, district and climate layers on and off.
+        </p>
+
+        <div class="season-bar">
+          <span class="season-label" id="season-label" data-i18n="farmingSeason">Farming season</span>
+          <div class="season-switch" role="group" aria-labelledby="season-label">
+            <button type="button" class="season-btn active" data-season="year" aria-pressed="true"><span data-i18n="season_year">Whole year</span></button>
+            <button type="button" class="season-btn" data-season="A" aria-pressed="false"><span data-i18n="season_A">Season A</span> <small data-i18n="seasonMonths_A">Sep-Feb</small></button>
+            <button type="button" class="season-btn" data-season="B" aria-pressed="false"><span data-i18n="season_B">Season B</span> <small data-i18n="seasonMonths_B">Mar-Jun</small></button>
+            <button type="button" class="season-btn" data-season="C" aria-pressed="false"><span data-i18n="season_C">Season C</span> <small data-i18n="seasonMonths_C">Jul-Sep</small></button>
+          </div>
+          <p class="season-msg" id="season-msg" role="status"></p>
+        </div>
+
+        <div class="map-tools">
+          <div class="search" id="search-box">
+            <label for="search-text" class="sr-only" data-i18n="searchLabel">Search a sector</label>
+            <input id="search-text" type="text" list="sector-list" placeholder="Search a sector, e.g. Kinigi" data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+            <datalist id="sector-list"></datalist>
+            <button id="search-btn" type="button" data-i18n="search">Search</button>
+            <button id="reset-btn" type="button" class="ghost" data-i18n="wholeCountry">Whole country</button>
+            <span id="search-result" role="status"></span>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <aside class="crop-panel" aria-labelledby="crop-panel-title">
+            <h3 class="panel-title" id="crop-panel-title" data-i18n="chooseCrop">Choose a crop</h3>
+            <div class="crop-list" id="crop-list"></div>
+
+            <div class="crop-card" id="crop-card">
+              <!-- filled by js/app.js -->
+            </div>
+          </aside>
+
+          <div class="map-frame">
+            <div id="map" role="application" aria-label="Interactive crop suitability map of Rwanda"></div>
+          </div>
+        </div>
+
+        <div class="insight-grid" id="advice">
+          <section class="insight-card" aria-labelledby="advice-title">
+            <div class="insight-head">
+              <h3 id="advice-title" data-i18n="adviceTitle">What should I grow here?</h3>
+              <button type="button" id="locate-btn" class="small-btn" data-i18n="useLocation">Use my location</button>
+            </div>
+            <p class="locate-msg" id="locate-msg" role="status"></p>
+            <div id="advice-body" aria-live="polite">
+              <p class="empty" data-i18n="adviceEmpty">Click a sector on the map, search for one, or use your location to see its best crops for the chosen season.</p>
+            </div>
+          </section>
+
+          <section class="insight-card" id="weather-card" aria-labelledby="weather-title">
+            <div class="insight-head">
+              <h3 id="weather-title" data-i18n="weatherTitle">This week's weather</h3>
+            </div>
+            <div id="weather-body" aria-live="polite">
+              <p class="empty" data-i18n="weatherEmpty">Choose a sector to see the live 7-day forecast for it.</p>
+            </div>
+          </section>
+
+          <section class="insight-card wide" id="compare-card" aria-labelledby="compare-title">
+            <div class="insight-head">
+              <h3 id="compare-title" data-i18n="compareTitle">Compare two sectors</h3>
+            </div>
+            <div class="cmp-pickers">
+              <div class="cmp-pick">
+                <label for="cmp-a" data-i18n="sectorA">Sector A</label>
+                <select id="cmp-a"></select>
+                <button type="button" class="small-btn" id="cmp-use-a" disabled>Click a sector on the map first</button>
+              </div>
+              <div class="cmp-pick">
+                <label for="cmp-b" data-i18n="sectorB">Sector B</label>
+                <select id="cmp-b"></select>
+                <button type="button" class="small-btn" id="cmp-use-b" disabled>Click a sector on the map first</button>
+              </div>
+            </div>
+            <div class="table-wrap" id="cmp-result"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. KEY FINDINGS ===================== -->
+    <section class="section section-dark" id="findings">
+      <div class="container">
+        <p class="kicker">05</p>
+        <h2 class="section-title">Key findings</h2>
+        <p class="section-lead">What the map shows:</p>
+
+        <div class="findings">
+          <article class="finding">
+            <p class="finding-num">01</p>
+            <h3>Elevation drives the pattern</h3>
+            <p>
+              Mean temperature falls from 23.4&nbsp;&deg;C in Bugarama (Rusizi, 988&nbsp;m) to 12.1&nbsp;&deg;C in
+              Kabatwa (Nyabihu, 2,845&nbsp;m). This is why the map divides into a cool, wet highland west and
+              north and a warm, drier east, and why most crops change colour along the Congo-Nile ridge.
+            </p>
+          </article>
+
+          <article class="finding finding-wide">
+            <p class="finding-num">02</p>
+            <h3>The season changes the answer</h3>
+            <p>Number of sectors (of 416) with a high score (75 or more):</p>
+            <div class="table-wrap">
+              <table class="data-table findings-table">
+                <thead><tr><th>Crop</th><th>Whole year</th><th>Season A</th><th>Season B</th><th>Season C</th></tr></thead>
+                <tbody>
+                  <tr><td>Maize</td><td>153</td><td>396</td><td>118</td><td>0</td></tr>
+                  <tr><td>Beans</td><td>411</td><td>411</td><td>409</td><td>0</td></tr>
+                  <tr><td>Irish potato</td><td>0</td><td>413</td><td>412</td><td>0</td></tr>
+                  <tr><td>Sweet potato</td><td>390</td><td>387</td><td>0</td><td>0</td></tr>
+                  <tr><td>Sorghum</td><td>0</td><td>5</td><td>275</td><td>0</td></tr>
+                  <tr><td>Wheat</td><td>0</td><td>407</td><td>0</td><td>0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small">Sector rain: 1,156&ndash;1,689&nbsp;mm in the whole year, 611&ndash;1,057&nbsp;mm in Season A,
+              446&ndash;603&nbsp;mm in Season B and 130&ndash;272&nbsp;mm in Season C.</p>
+          </article>
+
+          <article class="finding">
+            <p class="finding-num">03</p>
+            <h3>Potato and wheat fit a season, not a year</h3>
+            <p>
+              A whole year of rain is more than the optimum of Irish potato (500&ndash;800&nbsp;mm) and wheat
+              (750&ndash;900&nbsp;mm), so their best whole-year scores are only 70 and 63. The rain of one season is
+              much closer: potato scores high in 413 sectors in Season A and 412 in Season B. Wheat scores high in
+              407 sectors in Season A, but in none in Season B, where 446&ndash;603&nbsp;mm is below its optimum.
+            </p>
+          </article>
+
+          <article class="finding">
+            <p class="finding-num">04</p>
+            <h3>Sorghum is a Season B crop</h3>
+            <p>
+              Sorghum tolerates at most 700&nbsp;mm of rain. The whole year and most of Season A are too wet (0 and 5
+              high sectors), but Season B rain lies inside its optimum of 400&ndash;600&nbsp;mm: 275 sectors score high,
+              including all 35 in Kigali and 94 of 95 in the Eastern Province. All of them are below 1,950&nbsp;m;
+              higher up, the cool temperature limits sorghum.
+            </p>
+          </article>
+
+          <article class="finding">
+            <p class="finding-num">05</p>
+            <h3>Beans fit everywhere, maize prefers Season A</h3>
+            <p>
+              Beans score high in 409&ndash;411 sectors in the whole year and in Seasons A and B. Maize scores high in
+              153 sectors on whole-year rain, 396 in Season A and 118 in Season B. In Season B most sectors receive
+              less than maize's optimum of 600&nbsp;mm, so the high scores move to the wetter north and west.
+            </p>
+          </article>
+
+          <article class="finding">
+            <p class="finding-num">06</p>
+            <h3>Coffee and tea belong to the wet hills</h3>
+            <p>
+              Coffee, tea and cassava stay in the field for most or all of a year, so they keep their whole-year
+              score in every season. Coffee is highly suitable in 367 sectors, tea in 244 and cassava in 338. The best
+              coffee scores are in the Western, Southern and Northern provinces (average 97&ndash;99), around
+              Lake Kivu and the Nyungwe area.
+            </p>
+          </article>
+
+          <article class="finding">
+            <p class="finding-num">07</p>
+            <h3>Season C needs water</h3>
+            <p>
+              With only 130&ndash;272&nbsp;mm of rain, no seasonal crop scores high in Season C on rain alone. Farming in
+              July&ndash;September normally depends on irrigation or marshland, which this map does not model.
+            </p>
+          </article>
+
+          <article class="finding finding-note">
+            <p class="finding-num">!</p>
+            <h3>Limits of the analysis</h3>
+            <p>
+              The map is a guide, not official farming advice. The climate grid is coarse: 25 NASA POWER points
+              (0.5&deg; &times; 0.625&deg;), interpolated to each sector, with temperature adjusted for elevation
+              (6.5&nbsp;&deg;C per km). Soil, slope, irrigation and crop variety are not included, and rice is mostly
+              grown in irrigated marshland. A season is longer than the growing time of some crops, and EcoCrop rain
+              limits are compared with the total rain of the whole season. The 7-day forecast comes from a weather
+              model and can be wrong.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. GROUP MEMBERS ===================== -->
+    <section class="section" id="members">
+      <div class="container">
+        <p class="kicker">06</p>
+        <h2 class="section-title">Group members</h2>
+        <p class="section-lead">Group 6 &middot; BSc Surveying and Geomatics, Year 4 &middot; University of Rwanda, College of Science and Technology</p>
+
+        <div class="table-wrap">
+          <table class="data-table members-table">
+            <thead>
+              <tr><th>No.</th><th>Full name</th><th>Registration number</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Mugisha Benjamin</td><td>222003867</td></tr>
+              <tr><td>2</td><td>Mbabazi Ben</td><td>223016586</td></tr>
+              <tr><td>3</td><td>Nkundimana JMV</td><td>223008052</td></tr>
+              <tr><td>4</td><td>MUKIZA Samuelson</td><td>223012768</td></tr>
+              <tr><td>5</td><td>RUKUNDO Fabrice</td><td>222002191</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER: sources and credits ===================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand-text footer-brand">HINGA</p>
+        <p>Group 6 &middot; SGE4165 Web-Based Mapping &middot; UR&ndash;CST, 2026</p>
+      </div>
+      <div>
+        <h4>Data sources</h4>
+        <ul>
+          <li>Boundaries: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (CC BY 4.0)</li>
+          <li>Climate 2001&ndash;2025: <a href="https://power.larc.nasa.gov" target="_blank" rel="noopener">NASA POWER</a> (MERRA-2)</li>
+          <li>Crop requirements: FAO EcoCrop database</li>
+          <li>7-day forecast: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</li>
+          <li>Measurement: Turf.js (MIT licence)</li>
+          <li>Elevation: Copernicus GLO-90 DEM &copy; DLR e.V. / Airbus, provided under COPERNICUS by the EU and ESA</li>
+          <li>Basemaps: &copy; Esri, &copy; OpenStreetMap contributors, OpenTopoMap</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Photo credits (Wikimedia Commons)</h4>
+        <p class="credits">
+          Maize: Emre Gencer (CC0) &middot; Beans: Rasbak (CC BY-SA 3.0) &middot; Potato: Scott Bauer, USDA ARS (public domain) &middot;
+          Sweet potato: Llez (CC BY-SA 3.0) &middot; Cassava: MEvalyn (CC BY-SA 4.0) &middot; Rice: China News Service (CC BY 3.0) &middot;
+          Sorghum: Pethan (CC BY-SA 3.0) &middot; Wheat: kallerna (CC BY-SA 4.0) &middot; Coffee: Stanislaw Szydlo (CC BY-SA 3.0) &middot;
+          Tea: AxelBoldt (public domain)
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts at the end of the page: Leaflet, the data files, then our code -->
+  <script src="js/lib/leaflet.js"></script>
+  <script src="js/lib/turf.min.js"></script>
+  <script src="data/country.js"></script>
+  <script src="data/districts.js"></script>
+  <script src="data/sectors_suitability.js"></script>
+  <script src="data/climate_points.js"></script>
+  <script src="data/crops.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/score.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/measure.js"></script>
+</body>
+</html>
